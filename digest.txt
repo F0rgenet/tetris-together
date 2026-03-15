@@ -1,0 +1,798 @@
+Directory structure:
+└── tetris-together/
+    ├── game.tscn
+    ├── icon.svg.import
+    ├── project.godot
+    ├── tileset.png.import
+    ├── .editorconfig
+    ├── scripts/
+    │   ├── audio_manager.gd
+    │   ├── audio_manager.gd.uid
+    │   ├── bag_manager.gd
+    │   ├── bag_manager.gd.uid
+    │   ├── dead_minos.gd
+    │   ├── dead_minos.gd.uid
+    │   ├── game_manager.gd
+    │   ├── game_manager.gd.uid
+    │   ├── matrix.gd
+    │   ├── matrix.gd.uid
+    │   ├── mino_tiles.gd
+    │   ├── mino_tiles.gd.uid
+    │   ├── player_controller.gd
+    │   ├── player_controller.gd.uid
+    │   ├── shapes.gd
+    │   ├── shapes.gd.uid
+    │   ├── tetromino.gd
+    │   └── tetromino.gd.uid
+    └── sounds/
+        ├── tetris.ogg
+        ├── tetris.ogg.import
+        └── fall/
+            ├── pickupCoin(1).wav.import
+            └── pickupCoin.wav.import
+
+================================================
+FILE: game.tscn
+================================================
+[gd_scene load_steps=15 format=4 uid="uid://cpir6yip47deg"]
+
+[ext_resource type="Texture2D" uid="uid://bsv35v5thmwt3" path="res://tileset.png" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://dxjqxjlnydwxy" path="res://scripts/matrix.gd" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://cstu0sxo2py1h" path="res://scripts/game_manager.gd" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://40ee7bxapboc" path="res://scripts/bag_manager.gd" id="4_fc0e3"]
+[ext_resource type="Script" uid="uid://5ka5061oi5yx" path="res://scripts/audio_manager.gd" id="6_ryrav"]
+[ext_resource type="AudioStream" uid="uid://6s4r3re5o7s3" path="res://sounds/fall/pickupCoin.wav" id="7_eow3j"]
+[ext_resource type="AudioStream" uid="uid://cl1g3j4cs4c8w" path="res://sounds/fall/pickupCoin(1).wav" id="7_j5wjh"]
+[ext_resource type="AudioStream" uid="uid://cat8p0uux48iv" path="res://sounds/tetris.ogg" id="8_j5wjh"]
+[ext_resource type="Script" uid="uid://cjspvoinixy28" path="res://scripts/dead_minos.gd" id="9_vef74"]
+[ext_resource type="Script" uid="uid://dx8imf18ca2vp" path="res://scripts/player_controller.gd" id="10_hve3p"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_e2o6t"]
+texture = ExtResource("1_80nbo")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_feb5d"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_e2o6t")
+
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_j5wjh"]
+data = PackedByteArray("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GIYfZ+oa5Zo//////////////////8NU/8v//////////////////yyJ0spsJiCmooGABIQAAgAAAAAA//vUxAAALbYLFhnugAXQwWLHPdAAMUkZsx3gTTBwL3M0k6gwrwVzCzDDNCJqMx6AEDdwY+M3MSYzOnaTIOEYMaUMcx8CAzGSBAMSsFEwUg9jDQDbMLSYMrR7NTBJMuTGM6D3MZBbMJ3+CHjM6ACOEIqNtRyNaAuM22CM4w4AAymCwdmAAvmIAuGYI7mEqDmXpJGNYjGIhEmkQjmVb4GRotGDIMBhvImG/C+HGJwgAajBoIGvmoVXmVw6KUmFQBwK2Nl79lyHRRxhiDoolWpzTWqbOtDfW56uS+5NSBz+by/Os63M8/r3YhB8tygpsbJwgA+VOzO5UjKwe1UsVOYOLD62m7sdWgngkww8mAtcsBKklDLIDZ0hLL9kwGEQBvb1mVLQr5eVW0MAWkrQ67lpbUOp7wuX2XXitmMM7aw4q23MaauePtHfeWx6US+VQ0/05biMzWue6NrCN0lql7//////////////////GX1ldPz//////////////////8M5ndXg3ABibF4GPYp0Y3pRxj1muGDaDMY8QD5gFI+DQL5ntNCmP8FIa669hgyjpGH4DwYGoWRi9h5AoLAxSRCzAyCvNoSpM30TNTQTMaRwB0emKQ9GQ4amU4+mX4omKtsGEJ8igNGVYoGVoXmTgmmKYVmNxHGHwoDw5GKIZmhy9mFwNGKQlERzGmIIGQQ8JfBAZyI5sYgyWR8wKAkwtA5fBRDhh6ExiiNQ0RIOBF35G7c8yaA3IUuZ+wRPZTVBdFRW0KgEoKkbXr1sP3ST1q9u3b48W6le5Maw/XY+/cPK71SW6fdxIp/bsvjNyUL4EYDiIB0w2h08dhmvSJ4L3jrzLDXoyhyZmVQCQHs2h8AAAXjWMvsGAUYBAAW+MHAOQvf+QN7F6WHHbypY9KbFy090QvPsxhkscry5641H8LjsNXVy1dikrjcjZxAFNct0lS7T///////////////////BUjuz2N//////////////////+MTf2cqJMQU1FAwAJCAA//vUxAADrKm9ED3ugB3gOCEB/uV4BAxJxOjDmCHMjg18xgg4TFOBoM/cYY1mSejU0W7M0gNAwrwxDAMCXMRwYMxJApDCuEcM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")
+
+[sub_resource type="Curve" id="Curve_hve3p"]
+_data = [Vector2(0, 0.24026), 0.0, -0.0173041, 0, 1, Vector2(0.35817, 0.234062), 0.0, 0.0, 0, 0, Vector2(1, 0.713594), 2.12963, 0.0, 0, 0]
+point_count = 3
+
+[node name="Game" type="Node2D"]
+
+[node name="Matrix" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAADAAgAAAAHAAAAAAADAAcAAAAHAAAAAAADAAYAAAAHAAAAAAADAAUAAAAHAAAAAAADAAQAAAAHAAAAAAADAAMAAAAHAAAAAAADAAIAAAAHAAAAAAADAAEAAAAHAAAAAAADAAAAAAAHAAAAAAACAAAAAAAHAAAAAAABAAAAAAAHAAAAAAAAAAAAAAAHAAAAAAAAAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAAAAMAAAAHAAAAAAAAAAQAAAAHAAAAAAAAAAUAAAAHAAAAAAAAAAYAAAAHAAAAAAAAAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAAAAAsAAAAHAAAAAAAAAAwAAAAHAAAAAAAAAA0AAAAHAAAAAAAAAA4AAAAHAAAAAAABAA4AAAAHAAAAAAABAA0AAAAHAAAAAAABAAwAAAAHAAAAAAABAAsAAAAHAAAAAAABAAoAAAAHAAAAAAABAAkAAAAHAAAAAAABAAgAAAAHAAAAAAABAAcAAAAHAAAAAAABAAYAAAAHAAAAAAABAAUAAAAHAAAAAAABAAQAAAAHAAAAAAABAAMAAAAHAAAAAAABAAIAAAAHAAAAAAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAACAAIAAAAHAAAAAAACAAMAAAAHAAAAAAACAAQAAAAHAAAAAAACAAUAAAAHAAAAAAACAAYAAAAHAAAAAAACAAcAAAAHAAAAAAACAAgAAAAHAAAAAAACAAkAAAAHAAAAAAACAAoAAAAHAAAAAAACAAsAAAAHAAAAAAACAAwAAAAHAAAAAAACAA0AAAAHAAAAAAACAA4AAAAHAAAAAAADAA4AAAAHAAAAAAADAA0AAAAHAAAAAAADAAwAAAAHAAAAAAADAAsAAAAHAAAAAAADAAoAAAAHAAAAAAADAAkAAAAHAAAAAAAEAAkAAAAHAAAAAAAEAAgAAAAHAAAAAAAEAAcAAAAHAAAAAAAEAAYAAAAHAAAAAAAEAAUAAAAHAAAAAAAEAAQAAAAHAAAAAAAEAAMAAAAHAAAAAAAEAAIAAAAHAAAAAAAEAAEAAAAHAAAAAAAEAAAAAAAHAAAAAAAFAAAAAAAHAAAAAAAFAAEAAAAHAAAAAAAFAAIAAAAHAAAAAAAFAAMAAAAHAAAAAAAFAAQAAAAHAAAAAAAFAAUAAAAHAAAAAAAFAAYAAAAHAAAAAAAFAAcAAAAHAAAAAAAFAAgAAAAHAAAAAAAFAAkAAAAHAAAAAAAFAAoAAAAHAAAAAAAEAAoAAAAHAAAAAAAEAAsAAAAHAAAAAAAEAAwAAAAHAAAAAAAEAA0AAAAHAAAAAAAEAA4AAAAHAAAAAAAFAA4AAAAHAAAAAAAFAA0AAAAHAAAAAAAFAAwAAAAHAAAAAAAFAAsAAAAHAAAAAAAGAAsAAAAHAAAAAAAGAAoAAAAHAAAAAAAGAAkAAAAHAAAAAAAGAAgAAAAHAAAAAAAGAAcAAAAHAAAAAAAGAAYAAAAHAAAAAAAGAAUAAAAHAAAAAAAGAAQAAAAHAAAAAAAGAAMAAAAHAAAAAAAGAAIAAAAHAAAAAAAGAAEAAAAHAAAAAAAGAAAAAAAHAAAAAAAHAAAAAAAHAAAAAAAHAAEAAAAHAAAAAAAHAAIAAAAHAAAAAAAHAAMAAAAHAAAAAAAHAAQAAAAHAAAAAAAHAAUAAAAHAAAAAAAHAAYAAAAHAAAAAAAHAAcAAAAHAAAAAAAHAAgAAAAHAAAAAAAHAAkAAAAHAAAAAAAHAAoAAAAHAAAAAAAHAAsAAAAHAAAAAAAHAAwAAAAHAAAAAAAGAAwAAAAHAAAAAAAGAA0AAAAHAAAAAAAGAA4AAAAHAAAAAAAHAA4AAAAHAAAAAAAHAA0AAAAHAAAAAAAIAA0AAAAHAAAAAAAIAAwAAAAHAAAAAAAIAAsAAAAHAAAAAAAIAAoAAAAHAAAAAAAIAAkAAAAHAAAAAAAIAAgAAAAHAAAAAAAIAAcAAAAHAAAAAAAIAAYAAAAHAAAAAAAIAAUAAAAHAAAAAAAIAAQAAAAHAAAAAAAIAAMAAAAHAAAAAAAIAAIAAAAHAAAAAAAIAAEAAAAHAAAAAAAIAAAAAAAHAAAAAAAJAAAAAAAHAAAAAAAJAAEAAAAHAAAAAAAJAAIAAAAHAAAAAAAJAAMAAAAHAAAAAAAJAAQAAAAHAAAAAAAJAAUAAAAHAAAAAAAJAAYAAAAHAAAAAAAJAAcAAAAHAAAAAAAJAAgAAAAHAAAAAAAJAAkAAAAHAAAAAAAJAAoAAAAHAAAAAAAJAAsAAAAHAAAAAAAJAAwAAAAHAAAAAAAJAA0AAAAHAAAAAAAJAA4AAAAHAAAAAAAIAA4AAAAHAAAAAAAAAA8AAAAHAAAAAAAAABAAAAAHAAAAAAAAABEAAAAHAAAAAAAAABIAAAAHAAAAAAAAABMAAAAHAAAAAAABAA8AAAAHAAAAAAABABAAAAAHAAAAAAABABEAAAAHAAAAAAABABIAAAAHAAAAAAABABMAAAAHAAAAAAACAA8AAAAHAAAAAAACABAAAAAHAAAAAAACABEAAAAHAAAAAAACABIAAAAHAAAAAAACABMAAAAHAAAAAAADAA8AAAAHAAAAAAADABAAAAAHAAAAAAADABEAAAAHAAAAAAADABIAAAAHAAAAAAADABMAAAAHAAAAAAAEAA8AAAAHAAAAAAAEABAAAAAHAAAAAAAEABEAAAAHAAAAAAAEABIAAAAHAAAAAAAEABMAAAAHAAAAAAAFAA8AAAAHAAAAAAAFABAAAAAHAAAAAAAFABEAAAAHAAAAAAAFABIAAAAHAAAAAAAFABMAAAAHAAAAAAAGAA8AAAAHAAAAAAAGABAAAAAHAAAAAAAGABEAAAAHAAAAAAAGABIAAAAHAAAAAAAGABMAAAAHAAAAAAAHAA8AAAAHAAAAAAAHABAAAAAHAAAAAAAHABEAAAAHAAAAAAAHABIAAAAHAAAAAAAHABMAAAAHAAAAAAAIAA8AAAAHAAAAAAAIABAAAAAHAAAAAAAIABEAAAAHAAAAAAAIABIAAAAHAAAAAAAIABMAAAAHAAAAAAAJAA8AAAAHAAAAAAAJABAAAAAHAAAAAAAJABEAAAAHAAAAAAAJABIAAAAHAAAAAAAJABMAAAAHAAAAAAA=")
+tile_set = SubResource("TileSet_feb5d")
+script = ExtResource("2_e2o6t")
+
+[node name="Tetrominos" type="TileMapLayer" parent="." node_paths=PackedStringArray("matrix", "bag_manager", "dead_minos_manager", "audio_manager", "player_controller")]
+tile_set = SubResource("TileSet_feb5d")
+script = ExtResource("3_feb5d")
+matrix = NodePath("../Matrix")
+bag_manager = NodePath("../Managers/BagManager")
+dead_minos_manager = NodePath("../Managers/DeadManager")
+audio_manager = NodePath("../AudioStreamPlayer")
+player_controller = NodePath("../Managers/PlayerController")
+gravitation = 2.722
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamMP3_j5wjh")
+script = ExtResource("6_ryrav")
+sounds = Array[AudioStream]([ExtResource("7_eow3j"), ExtResource("7_j5wjh")])
+
+[node name="Background" type="AudioStreamPlayer" parent="AudioStreamPlayer"]
+stream = ExtResource("8_j5wjh")
+volume_db = -10.0
+autoplay = true
+script = ExtResource("6_ryrav")
+sounds = Array[AudioStream]([ExtResource("7_eow3j"), ExtResource("7_j5wjh")])
+
+[node name="Managers" type="Node" parent="."]
+
+[node name="BagManager" type="Node" parent="Managers"]
+script = ExtResource("4_fc0e3")
+
+[node name="DeadManager" type="Node" parent="Managers" node_paths=PackedStringArray("matrix")]
+script = ExtResource("9_vef74")
+matrix = NodePath("../../Matrix")
+
+[node name="PlayerController" type="Node" parent="Managers" node_paths=PackedStringArray("game_manager")]
+script = ExtResource("10_hve3p")
+game_manager = NodePath("../../Tetrominos")
+velocity_curve = SubResource("Curve_hve3p")
+horizontal_speed = 5.0
+acceleration_ratio = 0.15
+soft_drop_multiplier = 20.0
+
+
+
+================================================
+FILE: icon.svg.import
+================================================
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://klat3mvus6sw"
+path="res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://icon.svg"
+dest_files=["res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
+
+
+
+================================================
+FILE: project.godot
+================================================
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Tetris Together"
+run/main_scene="uid://cpir6yip47deg"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=1920
+window/stretch/scale=2.0
+
+[input]
+
+left={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":65,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194319,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+right={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":68,"key_label":0,"unicode":100,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194321,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+rotate={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":87,"key_label":0,"unicode":119,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194320,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+soft_drop={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":83,"key_label":0,"unicode":115,"location":0,"echo":false,"script":null)
+, Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194322,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+
+
+================================================
+FILE: tileset.png.import
+================================================
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://bsv35v5thmwt3"
+path="res://.godot/imported/tileset.png-a39e944f25b35d62f55d4f98a36e2b5e.ctex"
+metadata={
+"vram_texture": false
+}
+
+[deps]
+
+source_file="res://tileset.png"
+dest_files=["res://.godot/imported/tileset.png-a39e944f25b35d62f55d4f98a36e2b5e.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=false
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1
+
+
+
+================================================
+FILE: .editorconfig
+================================================
+root = true
+
+[*]
+charset = utf-8
+
+
+
+================================================
+FILE: scripts/audio_manager.gd
+================================================
+class_name AudioManager
+extends AudioStreamPlayer
+
+@export var sounds: Array[AudioStream]
+
+func play_random():
+	if sounds.is_empty():
+		push_warning("Нет звуков")
+		return
+		
+	randomize()
+	
+	pitch_scale = randf_range(0.3, 1.5)
+	
+	randomize()
+		
+	var id = randi_range(0, sounds.size()-1)
+	stream = sounds[id]
+	
+	play()
+
+
+
+================================================
+FILE: scripts/audio_manager.gd.uid
+================================================
+uid://5ka5061oi5yx
+
+
+
+================================================
+FILE: scripts/bag_manager.gd
+================================================
+extends Node
+class_name BagManager
+
+var current_bag = []
+
+var tetrominoes_bag = [
+	[Shapes.O, Vector2(0, 0), MinoTiles.YELLOW],
+	[Shapes.I, Vector2(0, 0), MinoTiles.LIGHT_BLUE],
+	[Shapes.T, Vector2(0, 0), MinoTiles.MAGENTA],
+	[Shapes.L, Vector2(0, 0), MinoTiles.ORANGE],
+	[Shapes.J, Vector2(0, 0), MinoTiles.DARK_BLUE],
+	[Shapes.S, Vector2(0, 0), MinoTiles.GREEN],
+	[Shapes.Z, Vector2(0, 0), MinoTiles.RED],
+]
+
+func get_next_tetromino():
+	randomize()
+	if current_bag.size() == 0:
+		current_bag = tetrominoes_bag.duplicate()
+		current_bag.shuffle()
+	var next = current_bag.pop_back()
+	var tetromino = Tetromino.new(next[0], next[1], next[2])
+	tetromino.position.x = randi_range(0, 10-tetromino.get_size().x)
+	return tetromino
+
+
+
+================================================
+FILE: scripts/bag_manager.gd.uid
+================================================
+uid://40ee7bxapboc
+
+
+
+================================================
+FILE: scripts/dead_minos.gd
+================================================
+class_name DeadMinosManager
+extends Node
+
+@export var matrix: Matrix
+
+var array := []
+
+func fill_array():
+	for y in matrix.rows:
+		var row = []
+		for x in matrix.columns:
+			row.append(null)
+		array.append(row)
+
+func _clear_line(index: int) -> void:
+	array[index] = []
+	for a in matrix.columns:
+		array[index].append(null)
+	for y in range(index-1, 0, -1):
+		array[y + 1] = array[y].duplicate()
+
+func check_lines(lines: Array) -> void:
+	for y in lines:
+		var clear = true
+		for x in matrix.columns:
+			if array[y][x] == null:
+				clear = false
+		if clear:
+			_clear_line(y)
+	
+
+
+
+================================================
+FILE: scripts/dead_minos.gd.uid
+================================================
+uid://cjspvoinixy28
+
+
+
+================================================
+FILE: scripts/game_manager.gd
+================================================
+class_name GameManager
+extends TileMapLayer
+
+@export var matrix: Matrix
+@export var bag_manager: BagManager
+@export var dead_minos_manager: DeadMinosManager
+@export var audio_manager: AudioManager
+@export var player_controller: PlayerController
+
+@export_range(0.1, 30) var gravitation := 5.0
+
+var current_tetromino: Tetromino
+
+func draw_tetromino(tetromino: Tetromino):
+	var tetromino_position = tetromino.position
+	for ly in tetromino.shape.size():
+		for lx in tetromino.shape[ly].size():
+			var coords = tetromino_position + Vector2(lx, ly)
+			coords.x = int(coords.x)
+			coords.y = int(coords.y)
+			if tetromino.shape[ly][lx] != 1: continue
+			set_cell(coords, MinoTiles.TileSetID, tetromino.color)
+
+func draw_dead_minos():
+	for y in dead_minos_manager.array.size():
+		for x in dead_minos_manager.array[0].size():
+			var mino = dead_minos_manager.array[y][x]
+			if mino != null:
+				set_cell(Vector2(x, y), MinoTiles.TileSetID, mino)
+
+func _ready() -> void:
+	dead_minos_manager.fill_array()
+	current_tetromino = bag_manager.get_next_tetromino()
+
+func _get_check_lines() -> Array:
+	var result = []
+	for ly in current_tetromino.shape.size():
+		result.append(int(current_tetromino.position.y + ly))
+	return result
+	
+func _fall(delta: float) -> void:
+	current_tetromino.position.y += gravitation * player_controller.gravitation_multiplier * delta
+	
+	if current_tetromino.check_freeze(dead_minos_manager.array, matrix):
+		var target_lines = _get_check_lines()
+		dead_minos_manager.check_lines(target_lines)
+		audio_manager.play_random()
+		current_tetromino = bag_manager.get_next_tetromino()
+
+func _process(delta: float) -> void:
+	_fall(delta)
+	clear()
+	draw_dead_minos()
+	draw_tetromino(current_tetromino)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("rotate"):
+		current_tetromino.rotate_right()
+
+
+
+================================================
+FILE: scripts/game_manager.gd.uid
+================================================
+uid://cstu0sxo2py1h
+
+
+
+================================================
+FILE: scripts/matrix.gd
+================================================
+@tool
+class_name Matrix
+extends TileMapLayer
+
+@export var columns: int = 10 :
+	set = set_columns
+@export var rows: int = 20 :
+	set = set_rows
+
+func _reset_matrix() -> void:
+	clear()
+	for x in range(columns):
+		for y in range(rows):
+			set_cell(Vector2(x, y), MinoTiles.TileSetID, MinoTiles.LIGHT_BACKGROUND)
+	
+func set_columns(value: int) -> void:
+	columns = max(value, 1)
+	_reset_matrix()
+	
+func set_rows(value: int) -> void:
+	rows = max(value, 1)
+	_reset_matrix()
+
+func _ready():
+	_reset_matrix()
+
+
+
+================================================
+FILE: scripts/matrix.gd.uid
+================================================
+uid://dxjqxjlnydwxy
+
+
+
+================================================
+FILE: scripts/mino_tiles.gd
+================================================
+class_name MinoTiles
+extends Object
+
+enum Colors {YELLOW, LIGHT_BLUE, MAGENTA, ORANGE, DARK_BLUE, GREEN, RED, LIGHT_BACKGROUND, DARK_BACKGROUND}
+
+const TileSetID = 0
+
+const YELLOW = Vector2(0, 0)
+const LIGHT_BLUE = Vector2(1, 0)
+const MAGENTA = Vector2(2, 0)
+const ORANGE = Vector2(3, 0)
+const DARK_BLUE = Vector2(4, 0)
+const GREEN = Vector2(5, 0)
+const RED = Vector2(6, 0)
+const LIGHT_BACKGROUND = Vector2(7, 0)
+const DARK_BACKGROUND = Vector2(8, 0)
+
+
+
+================================================
+FILE: scripts/mino_tiles.gd.uid
+================================================
+uid://5d5uvm6bu8jv
+
+
+
+================================================
+FILE: scripts/player_controller.gd
+================================================
+class_name PlayerController
+extends Node
+
+@export var game_manager: GameManager
+
+@export var velocity_curve: Curve
+@export_range(0, 100) var horizontal_speed: float
+@export_range(0, 5) var acceleration_ratio: float
+@export_range(1, 30) var soft_drop_multiplier: float
+
+var velocity: float
+
+var gravitation_multiplier := 1.0
+
+func _move_right(target_tetromino: Tetromino, dead_minos: Array, delta: float):
+	velocity = velocity_curve.sample(velocity)
+	print(velocity_curve.sample(velocity))
+	var tetromino_length = target_tetromino.get_size().x
+	var right_end = int(target_tetromino.position.x + tetromino_length)
+	var shape = target_tetromino.shape
+	for y in shape.size():
+		var target_x = right_end
+		if target_x >= dead_minos[0].size():
+			continue
+		var target_y = int(target_tetromino.position.y + y)
+		var shape_x = shape[0].size()-1
+		if shape[y][shape_x] == 1 and dead_minos[target_y][target_x] != null:
+			return
+	velocity += horizontal_speed * acceleration_ratio * delta
+	target_tetromino.position.x += velocity
+	right_end = ceil(target_tetromino.position.x + tetromino_length)
+	if right_end >= game_manager.matrix.columns:
+		target_tetromino.position.x = game_manager.matrix.columns - tetromino_length
+
+func _move_left(target_tetromino: Tetromino, dead_minos: Array, delta: float):
+	var left_end = int(target_tetromino.position.x)
+	var shape = target_tetromino.shape
+	for y in shape.size():
+		var target_x = left_end - 1
+		var target_y = int(target_tetromino.position.y + y)
+		if shape[y][0] == 1 and dead_minos[target_y][target_x] != null:
+			return
+	velocity += horizontal_speed * acceleration_ratio * delta
+	target_tetromino.position.x -= velocity
+	left_end = int(target_tetromino.position.x)
+	if left_end < 1:
+		target_tetromino.position.x = 0
+
+func _physics_process(delta: float):
+	var tetromino = game_manager.current_tetromino
+	var dead_minos = game_manager.dead_minos_manager.array
+	if Input.is_action_pressed("right"):
+		_move_right(tetromino, dead_minos, delta)
+	if Input.is_action_pressed("left"):
+		_move_left(tetromino, dead_minos, delta)
+	gravitation_multiplier = 1
+	if Input.is_action_pressed("soft_drop"):
+		gravitation_multiplier = soft_drop_multiplier
+	if Input.is_action_just_released("left") or Input.is_action_just_released("right"):
+		velocity = 0
+
+
+
+================================================
+FILE: scripts/player_controller.gd.uid
+================================================
+uid://dx8imf18ca2vp
+
+
+
+================================================
+FILE: scripts/shapes.gd
+================================================
+class_name Shapes
+
+enum ShapeType {O, I, T, L, J, Z}
+
+const O = [[1, 1],
+		   [1, 1]]
+
+const I = [[1, 1, 1, 1]]
+
+const T = [[0, 1, 0],
+		   [1, 1, 1]]
+
+const L = [[0, 0, 1],
+		   [1, 1, 1]]
+
+const J = [[1, 0, 0],
+		   [1, 1, 1]]
+
+const S = [[1, 1, 0],
+		   [0, 1, 1]]
+
+const Z = [[1, 1, 0],
+		   [0, 1, 1]]
+
+const SHAPES = {
+	ShapeType.O: O,
+	ShapeType.I: I,
+	ShapeType.T: T,
+	ShapeType.L: L,
+	ShapeType.J: J,
+	ShapeType.Z: Z
+}
+
+static func get_shape(shape_type: ShapeType) -> Array:
+	return SHAPES.get(shape_type, [])
+
+
+
+================================================
+FILE: scripts/shapes.gd.uid
+================================================
+uid://dai5qmjxubtuv
+
+
+
+================================================
+FILE: scripts/tetromino.gd
+================================================
+class_name Tetromino
+
+var shape = Shapes.O
+var position = Vector2.ZERO
+var color = MinoTiles.Colors.GREEN
+
+func _init(_shape, _position, _color):
+	shape = _shape
+	position = _position
+	color = _color
+
+func rotate_right():
+	var cols = shape[0].size()
+	var rows = shape.size()
+	var result = []
+	for i in cols:
+		var new_row = []
+		for j in rows:
+			new_row.push_back(shape[j][i])
+		new_row.reverse()
+		result.push_back(new_row)
+	self.shape = result
+
+func check_freeze(dead_minos: Array, matrix: Matrix):
+	var position_x = int(self.position.x)
+	var position_y = int(self.position.y)
+	for y in shape.size():
+		for x in shape[0].size():
+			if shape[y][x] == 0:
+				continue
+			var check_x = x + position_x
+			var check_y = y + position_y + 1
+			if check_y < matrix.rows and dead_minos[check_y][check_x] == null:
+				continue
+			freeze(dead_minos)
+			return true
+	return false
+
+func freeze(dead_minos: Array):
+	for ly in shape.size():
+		for lx in shape[0].size():
+			if shape[ly][lx] == 0:
+				continue
+			var target_x = floor(self.position.x + lx)
+			var target_y = floor(self.position.y + ly)
+			dead_minos[target_y][target_x] = self.color
+
+func get_size():
+	return Vector2(shape[0].size(), shape.size())
+
+
+
+================================================
+FILE: scripts/tetromino.gd.uid
+================================================
+uid://bspdqi7inulco
+
+
+
+================================================
+FILE: sounds/tetris.ogg
+================================================
+[Binary file]
+
+
+================================================
+FILE: sounds/tetris.ogg.import
+================================================
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cat8p0uux48iv"
+path="res://.godot/imported/tetris.ogg-8a9b96130d6c013b480a12579b640832.oggvorbisstr"
+
+[deps]
+
+source_file="res://sounds/tetris.ogg"
+dest_files=["res://.godot/imported/tetris.ogg-8a9b96130d6c013b480a12579b640832.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
+
+
+
+================================================
+FILE: sounds/fall/pickupCoin(1).wav.import
+================================================
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cl1g3j4cs4c8w"
+path="res://.godot/imported/pickupCoin(1).wav-282f0dce4e883a484afbdbaa51c7122d.sample"
+
+[deps]
+
+source_file="res://sounds/fall/pickupCoin(1).wav"
+dest_files=["res://.godot/imported/pickupCoin(1).wav-282f0dce4e883a484afbdbaa51c7122d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
+
+
+
+================================================
+FILE: sounds/fall/pickupCoin.wav.import
+================================================
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://6s4r3re5o7s3"
+path="res://.godot/imported/pickupCoin.wav-5b71ea927f3529bad6f979e795ca9bca.sample"
+
+[deps]
+
+source_file="res://sounds/fall/pickupCoin.wav"
+dest_files=["res://.godot/imported/pickupCoin.wav-5b71ea927f3529bad6f979e795ca9bca.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
+
+
